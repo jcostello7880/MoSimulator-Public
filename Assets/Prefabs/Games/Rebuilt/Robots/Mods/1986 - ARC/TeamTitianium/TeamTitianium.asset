@@ -14,18 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   teamNumber: 1986
   teamName: Team Titianium
-  robotImage: {fileID: 0}
+  robotImage: {fileID: 21300000, guid: 1ea3008e1883b38afb0b787881bbf5ad, type: 3}
   mainRobot:
     displayName: Team Titianium
-    robotPrefab: {fileID: 3391612946767725220, guid: 8eb8602e27e9d91a3936e7410609ea1a,
+    robotPrefab: {fileID: 3391612946767725220, guid: 5feae48233a08e7ddbe2be009e28cf40,
       type: 3}
-    mainMenuPrefab: {fileID: 108393590663877376, guid: ee4fbc5851353c5948af7d744cc39a1b,
+    mainMenuPrefab: {fileID: 108393590663877376, guid: 42192999259ffa7fbbf35b4eade1bdf8,
       type: 3}
-    spawnSelectionPrefab: {fileID: 4941402907928323692, guid: 46bd0a62dc67fbec48a9869fd787effa,
+    spawnSelectionPrefab: {fileID: 4941402907928323692, guid: 06b672e19c8702a8fac427d44d932966,
       type: 3}
     preloadGamePiece: {fileID: 0}
     tutorialCards:
-    - {fileID: 3131906302238088798, guid: ec607c48246c462f696177cbbff83861, type: 3}
-    - {fileID: 5560408941934368210, guid: 110cb2d90228efb1bbdc68dad0014f70, type: 3}
-    - {fileID: 2852590429477330679, guid: ba66b589e6190dcc6ba72ebcbace76a3, type: 3}
+    - {fileID: 3131906302238088798, guid: 6e01588a29c943e45abf64966e4acaf3, type: 3}
+    - {fileID: 5560408941934368210, guid: 489aef4b0f62e29738b9b3ddd86f74ee, type: 3}
+    - {fileID: 2852590429477330679, guid: 3b9dc5e7aae92a2fa8b6f0c5506cc803, type: 3}
   alternateRobots: []

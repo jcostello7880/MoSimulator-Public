@@ -13735,7 +13735,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -19468,7 +19468,7 @@ HingeJoint:
   m_ConnectedAnchor: {x: 0, y: 0, z: 0}
   m_UseSpring: 1
   m_Spring:
-    spring: 15
+    spring: 60
     damper: 3
     targetPosition: -130
   m_UseMotor: 0
@@ -63150,7 +63150,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -63553,11 +63553,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.5386392
+  radius: 2
   length: 6.125004
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 2
   coreFriction: 1
   coreBounce: 0
   rpm: -800
@@ -73649,7 +73649,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -80575,7 +80575,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -85583,11 +85583,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 1.4
+  radius: 2
   length: 24.575012
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 1
+  maxSquish: 2
   coreFriction: 1
   coreBounce: 0
   rpm: -7000
@@ -88166,7 +88166,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: eca3c46f25311c64687bf0b5e0428b9b, type: 2}
+  - {fileID: 2100000, guid: bb98b3b98561a2667a49bbd51388a6ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -88224,10 +88224,10 @@ MonoBehaviour:
   netHeight: 0.8
   restLengthScale: 1
   subSteps: 10
-  stretchCompliance: 0.0005
+  stretchCompliance: 0.05
   shearCompliance: 0.0008
-  bendCompliance: 0.0035
-  damping: 0.01
+  bendCompliance: 0.00035
+  damping: 0
   visualSmoothingIntensity: 1
   gravity: {x: 0, y: -9.81, z: 0}
   particleMass: 0.01
@@ -90957,9 +90957,9 @@ MonoBehaviour:
   useStartingOffset: 0
   wrappingSettings:
     useNoWrap: 0
-    noWrapMin: 0
-    noWrapMax: 0
-  trackContinuously: 1
+    noWrapMin: -220
+    noWrapMax: 220
+  trackContinuously: 0
   steerFeedFowardConstant: 0
   currentAngle: 0
 --- !u!1 &7781277300266484370
@@ -94595,11 +94595,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.99202204
+  radius: 2
   length: 23.775015
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 2
   coreFriction: 1
   coreBounce: 0
   rpm: -3500
@@ -96155,11 +96155,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.97814405
+  radius: 0.5
   length: 2.0000002
   useBeltMode: 0
   beltLength: 10
-  maxSquish: 0.5
+  maxSquish: 0.97
   coreFriction: 1
   coreBounce: 0
   rpm: 8000
@@ -104914,7 +104914,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c0d77fda6c744f14aa8a835839b87a13, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  radius: 0.5387221
+  radius: 0.5
   length: 5.500005
   useBeltMode: 0
   beltLength: 10
@@ -108151,7 +108151,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3391612946767725220}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8bc0b35842dbbd80482b2999b4951aff, type: 3}
+  m_Script: {fileID: 11500000, guid: e05bff602fec1266198a3676de899c22, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   alliance: 0
@@ -108209,6 +108209,10 @@ MonoBehaviour:
     kD: 0.0005
     Max: 6
     Isaturation: 0
+  limitTurretTravel: 1
+  turretMinAngle: -200
+  turretMaxAngle: 200
+  holdFireWhileUnwinding: 1
   intakeRollers: {fileID: 4800837250856252391}
   intakeRollersForward: []
   intakeRollersReversed: []
@@ -108236,12 +108240,12 @@ MonoBehaviour:
   shooterReversed:
   - {fileID: 3940273948253763999}
   - {fileID: 4725325636847895782}
-  spindexerRpm: 1600
+  spindexerRpm: 600
   kickerRpm: 3000
   shooterRpm: 7000
-  spinUpTime: 0.5
+  spinUpTime: 0.4
   waitForTurret: 1
-  turretTolerance: 5
+  turretTolerance: 0
   ignoreTurretWhileMoving: 1
   hoodJoint: {fileID: 1410217719745234711}
   hoodAxis: 0
@@ -108278,14 +108282,14 @@ MonoBehaviour:
   - {x: 13.4, y: -10, z: 0}
   - {x: 18, y: -3, z: 0}
   - {x: 30, y: 10, z: 100}
-  - {x: 40, y: 26, z: 100}
+  - {x: 40, y: 26, z: 200}
   shootOnMove: 1
   moveCompensation: 1
   extraLeadTime: 0.1
   velocitySmoothing: 0.3
   agitateSpindexer: 1
   spindexerForwardTime: 1
-  spindexerReverseTime: 0.1
+  spindexerReverseTime: 0
   spindexerReverseFraction: 0
   spindexWhileIntaking: 1
   spindexerIntakingRpm: -200
@@ -108303,7 +108307,7 @@ MonoBehaviour:
   bumperRenderers: []
   redBumperMaterial: {fileID: 0}
   blueBumperMaterial: {fileID: 0}
-  showDebug: 0
+  showDebug: 1
 --- !u!4 &8341826653128732225 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7705159093392549457, guid: fac5411432a8c96498487f1fffc06c74,

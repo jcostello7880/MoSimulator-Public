@@ -15,7 +15,7 @@ MonoBehaviour:
   modpack: {fileID: 11400000, guid: caa2cdfadbd77a139ab2158dd2189a16, type: 2}
   title: 1986 - ARC
   description: The 2026 robot ARC xP rank #194
-  previewImage: {fileID: 2800000, guid: 20ea8d26ae8d62b4fa4f51a8f3e4e28b, type: 3}
+  previewImage: {fileID: 2800000, guid: 1ea3008e1883b38afb0b787881bbf5ad, type: 3}
   tags: []
   visibility: 0
   publishedFileId: 3845034527

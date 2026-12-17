@@ -27,6 +27,9 @@ using Object = UnityEngine.Object;
 /// Shoot on move: while driving, the turret, hood and flywheel aim at a point shifted against the robot's
 ///       velocity by the ball's flight time, so the ball's carried-over speed brings it into the target.
 ///
+/// Turret travel limits: uses MoSim's built-in turret "no wrap" so the turret stays between two angles
+///       and unwinds the long way when needed; feeding pauses while it unwinds.
+///
 /// Auto agitation:
 ///   Spindexer: while feeding (and while intaking, if enabled) it runs forward and gives short reverse
 ///              "kicks" on a timer, so fuel doesn't jam.
@@ -61,6 +64,19 @@ public class TeamTitianium : RebuiltTurretRobot
 
     [Header("PID")]
     [SerializeField] private PidConstants turretPID;
+
+    [Header("Turret travel limits (wrap)")]
+    [Tooltip("Stop the turret from spinning around forever, like a real turret held back by its wires. " +
+             "When on, it stays between Turret Min Angle and Turret Max Angle and unwinds the long way " +
+             "round when a target is only reachable past a limit.")]
+    [SerializeField] private bool limitTurretTravel = true;
+    [Tooltip("Furthest the turret may turn one way, in degrees from its 0° position.")]
+    [SerializeField] private float turretMinAngle = -200f;
+    [Tooltip("Furthest the turret may turn the other way, in degrees from its 0° position.")]
+    [SerializeField] private float turretMaxAngle = 200f;
+    [Tooltip("Don't feed fuel while the turret is unwinding (swinging back the long way), so shots " +
+             "aren't fired while it points the wrong way.")]
+    [SerializeField] private bool holdFireWhileUnwinding = true;
 
     [Header("Intake rollers")]
     [Tooltip("Optional: an existing RollerGroup for the intake. Rollers that are ALSO in a list below " +
@@ -292,6 +308,7 @@ public class TeamTitianium : RebuiltTurretRobot
         }
 
         if (turret) turret.SetPid(turretPID);
+        ApplyTurretLimits();
 
         // Always call this, even if something above is missing, so the robot still finishes setting up.
         // It registers HandleSwm, StateHandler and ShooterHandler (which calls Shooting / Intaking / Idling).
@@ -344,7 +361,8 @@ public class TeamTitianium : RebuiltTurretRobot
         bool spunUp = _spinUpTimer >= spinUpTime;
         bool turretReady = !WaitingForTurretNow() || (turret && Mathf.Abs(turret.GetError()) < turretTolerance);
         bool rangeOk = !onlyShootInRange || !useShotCalculator || _shotInRange;
-        return spunUp && turretReady && rangeOk;
+        bool notUnwinding = !holdFireWhileUnwinding || !TurretUnwinding();
+        return spunUp && turretReady && rangeOk && notUnwinding;
     }
 
     /// <summary>True when feeding should wait for the turret right now (never while driving, if Ignore Turret While Moving is on).</summary>
@@ -825,6 +843,21 @@ public class TeamTitianium : RebuiltTurretRobot
         if (intakeSlide) intakeSlide.UpdatePid(intakePid);
         if (turret) turret.UpdatePid(turretPID);
         if (hoodJoint) hoodJoint.UpdatePid(hoodPid);
+        ApplyTurretLimits();      // re-applied so Inspector edits take effect during play
+    }
+
+    /// <summary>Sends the travel limits to MoSim's GenericTurret (its built-in "no wrap" feature).</summary>
+    private void ApplyTurretLimits()
+    {
+        if (!turret) return;
+        turret.SetNoWrap(turretMinAngle, turretMaxAngle);
+        turret.UseNoWrap(limitTurretTravel);
+    }
+
+    /// <summary>True while the turret is swinging back the long way to stay inside its travel limits.</summary>
+    private bool TurretUnwinding()
+    {
+        return limitTurretTravel && turret && turret.IsWrapping();
     }
 
     private void SetRamp(bool on)
@@ -860,14 +893,17 @@ public class TeamTitianium : RebuiltTurretRobot
             $"launch {_launchAngle:0.0}°   ball {_exitSpeedFps:0.0} ft/s   flywheel {_shooterTargetRpm:0} rpm   " +
             $"{(_shotInRange ? "IN RANGE" : "OUT OF RANGE")} {_shotNote}\n" +
             $"Trim at this distance: hood {_trimHood:+0.0;-0.0;0}°   rpm {_trimRpmPercent:+0.0;-0.0;0}%\n" +
+            $"Turret limits: {(limitTurretTravel ? $"ON ({turretMinAngle:0}° to {turretMaxAngle:0}°)" : "off")}   " +
+            $"Unwinding: {(TurretUnwinding() ? "YES" : "no")}   " +
+            $"Turret total angle: {(turret ? ((float)turret.CurrentAngle()).ToString("0") + "°" : "-")}\n" +
             $"Shoot on move: {(shootOnMove ? "ON" : "off")}   robot {_moveVelocity.magnitude * 3.28084f:0.0} ft/s   " +
             $"flight {_timeOfFlight:0.00} s   lead {_leadFeet:0.0} ft\n" +
             $"Rollers  intake: {Count(intakeRollersForward, intakeRollersReversed)}   spindexer: {Count(spindexerForward, spindexerReversed)}   " +
             $"kicker: {Count(kickerForward, kickerReversed)}   shooter: {Count(shooterForward, shooterReversed)}\n" +
             $"Spindexer rpm: {RealRpm(spindexerForward, spindexerReversed)}   Kicker rpm: {RealRpm(kickerForward, kickerReversed)}";
 
-        GUI.Box(new Rect(10, 10, 680, 275), GUIContent.none);
-        GUI.Label(new Rect(18, 14, 670, 270), text);
+        GUI.Box(new Rect(10, 10, 680, 292), GUIContent.none);
+        GUI.Label(new Rect(18, 14, 670, 288), text);
     }
 
     /// <summary>What is stopping Feed() right now, in plain words (for the debug box).</summary>
@@ -886,6 +922,7 @@ public class TeamTitianium : RebuiltTurretRobot
             }
         }
         if (onlyShootInRange && useShotCalculator && !_shotInRange) reasons.Add("shot out of range");
+        if (holdFireWhileUnwinding && TurretUnwinding()) reasons.Add("turret unwinding");
         return reasons.Count == 0 ? "nothing (feeding)" : string.Join(", ", reasons);
     }
 

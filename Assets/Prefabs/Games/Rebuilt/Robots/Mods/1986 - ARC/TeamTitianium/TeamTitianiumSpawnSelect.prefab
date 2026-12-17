@@ -19430,7 +19430,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -60946,7 +60946,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: eca3c46f25311c64687bf0b5e0428b9b, type: 2}
+  - {fileID: 2100000, guid: bb98b3b98561a2667a49bbd51388a6ac, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -68324,7 +68324,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -87433,7 +87433,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
@@ -95738,7 +95738,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: 21300000, guid: ba3a1c9e16c99ae05b54a936446c05b4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 5280af90c39c95383bf5ffaea90720bb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 1
